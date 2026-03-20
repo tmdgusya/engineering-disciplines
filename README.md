@@ -6,11 +6,11 @@ Thinking disciplines for AI coding agents. Skills that enforce good engineering 
 
 ```bash
 # Install all skills
-npx skills add tmdgusya/robpike
+npx skills add tmdgusya/engineering-disciplines
 
 # Install a specific skill
-npx skills add tmdgusya/robpike --skill rob-pike
-npx skills add tmdgusya/robpike --skill systematic-debugging
+npx skills add tmdgusya/engineering-disciplines --skill rob-pike
+npx skills add tmdgusya/engineering-disciplines --skill systematic-debugging
 ```
 
 ## Skills
