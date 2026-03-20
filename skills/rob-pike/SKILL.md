@@ -17,6 +17,25 @@ description: Rob Pike's 5 Rules of Programming — a decision framework that pre
 
 ### Before Any Optimization
 
+#### Step 0: Check for Existing Instrumentation
+
+Before asking "have you measured?", determine whether measurement is even **possible** right now.
+
+**Scan the codebase** for signs of existing instrumentation:
+- Logging: look for logger imports, log calls, structured logging libraries
+- Profiling: look for profiler imports, benchmark files, tracing setup
+- Timing: look for duration measurements, stopwatch patterns, timing decorators
+- APM/Observability: look for metrics exports, spans, trace contexts
+
+**Then ask the user:**
+
+1. If instrumentation **exists**: "I found logging/profiling in [locations]. Are there specific areas you suspect are slow, or should we look at what the existing measurements tell us?"
+2. If instrumentation is **missing or sparse**: "There's no measurement in place to prove where time is being spent. Before optimizing anything — where do you suspect the bottleneck is? Let's add measurement there first, then let the data decide."
+
+The goal is NOT to prescribe a specific tool — Claude already knows the right profiling approach for the language. The goal is to **make sure measurement exists before any optimization conversation continues.** If there is nothing to measure with, the first action is adding instrumentation, not changing code.
+
+#### Step 1: Ask the Measurement Questions
+
 Stop and ask these questions in order:
 
 1. **"Have I measured?"** — If no, measure first. Any optimization without measurement data is premature. Use whatever profiling tool is natural for the project's language and ecosystem.
